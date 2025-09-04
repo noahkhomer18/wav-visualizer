@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Visualizer Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-simple"></i>
+                    <h1>Audio Visualizer</h1>
+                </div>
+                <div class="header-info hidden" id="headerInfo">
+                    <div class="file-info-header">
+                        <i class="fas fa-music"></i>
+                        <div class="file-details-header">
+                            <span class="file-name-header" id="fileNameHeader"></span>
+                            <span class="file-size-header" id="fileSizeHeader"></span>
+                        </div>
+                    </div>
+                    <button class="remove-file-header" id="removeFileHeader" title="Remove file">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar hidden" id="sidebar">
+                <!-- File Upload Section -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-file-arrow-up"></i>
+                        Audio File
+                    </h3>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <input type="file" id="audioFile" accept="audio/*" />
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>Drag & drop or <span class="browse-link">browse</span></p>
+                    </div>
+                </div>
+
+                <!-- Audio Controls -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-sliders"></i>
+                        Playback
+                    </h3>
+                    <div class="audio-controls">
+                        <button class="play-btn" id="playPause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                        </div>
+                        <div class="volume-control">
+                            <label for="volumeSlider">Volume</label>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualizer Modes -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-shapes"></i>
+                        Visualization
+                    </h3>
+                    <div class="visualizer-modes">
+                        <button class="mode-btn active" data-mode="frequency">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Frequency</span>
+                        </button>
+                        <button class="mode-btn" data-mode="waveform">
+                            <i class="fas fa-wave-square"></i>
+                            <span>Waveform</span>
+                        </button>
+                        <button class="mode-btn" data-mode="circular">
+                            <i class="fas fa-circle-notch"></i>
+                            <span>Circular</span>
+                        </button>
+                         <button class="mode-btn" data-mode="spectrum">
+                            <i class="fas fa-chart-area"></i>
+                            <span>Spectrum</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visualizer Settings -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-cogs"></i>
+                        Settings
+                    </h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="colorMode">Color Mode</label>
+                            <select id="colorMode">
+                                <option value="professional">Professional Blue</option>
+                                <option value="monochrome">Monochrome</option>
+                                <option value="accent">Green Accent</option>
+                                <option value="warning">Orange Warning</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="smoothing">Smoothing <span id="smoothingValue">0.8</span></label>
+                            <input type="range" id="smoothing" min="0" max="0.95" step="0.05" value="0.8">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h2>Professional Audio Visualizer</h2>
+                        <p>To get started, please upload an audio file using the sidebar.</p>
+                        <button class="action-btn" id="showSidebarBtn">
+                            <i class="fas fa-arrow-left"></i> &nbsp; Upload Audio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visualizer Area -->
+                <div class="visualizer-area hidden" id="visualizerArea">
+                    <div class="visualizer-header">
+                        <h3 id="currentModeTitle">Frequency Visualization</h3>
+                        <div class="visualizer-stats">
+                            <span>FPS: <strong id="fpsCounter">--</strong></span>
+                        </div>
+                    </div>
+                    <div class="visualizer-container">
+                        <canvas id="visualizerCanvas"></canvas>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <span id="statusText">Welcome! Please upload an audio file.</span>
+            <button id="sidebarToggle" class="hidden" title="Toggle Sidebar"><i class="fas fa-bars"></i></button>
+        </footer>
+
+        <!-- Hidden Audio Player -->
+        <audio id="audioPlayer" preload="metadata"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
